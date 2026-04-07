@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(node scripts/pre-deploy-check.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://github.com/vietkhanh0106)",
+      "Bash(curl -s \"https://api.github.com/users/vietkhanh0106/repos?sort=updated&per_page=30\")",
+      "Bash(python3 -c ':*)",
+      "Bash(node -e ':*)"
+    ]
+  }
+}

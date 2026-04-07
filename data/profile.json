@@ -1,0 +1,275 @@
+{
+  "_comment": "=============================================================",
+  "_comment2": "SINGLE SOURCE OF TRUTH — edit this file to update the website",
+  "_comment3": "Fields marked [REQUIRED] will show console warnings if missing",
+  "_comment4": "=============================================================",
+
+  "personal": {
+    "_comment": "[REQUIRED] Shown in Hero, Header, Footer, Contact, and <meta> tags",
+    "name": "Viet Khanh Ho (Kyle)",
+    "title": "Data Analyst",
+    "tagline": "MSc Business Analytics @ University of Exeter | Python · SQL · Power BI · Tableau",
+    "bio": "I'm a data analyst and MSc Business Analytics student at the University of Exeter, combining a background in international research with hands-on analytics across machine learning, BI dashboards, and database engineering. I enjoy turning messy data into clear decisions — and communicating those decisions to people who need them.",
+    "location": "Exeter, UK",
+    "email": "kyleho.work@gmail.com",
+    "phone": "+44 7707383219",
+    "linkedin": "https://www.linkedin.com/in/viet-khanh-ho-kyle/",
+    "github": "https://github.com/vietkhanh0106",
+    "resumeUrl": "/resume.pdf",
+    "availableForWork": true,
+    "openToRemote": true
+  },
+
+  "hero": {
+    "_comment": "Text displayed in the Hero section above the fold",
+    "greeting": "Hi, I'm",
+    "ctaPrimary": { "label": "View My Projects", "href": "#projects" },
+    "ctaSecondary": { "label": "Download CV", "href": "/resume.pdf" }
+  },
+
+  "about": {
+    "_comment": "About Me section — paragraphs are rendered separately",
+    "paragraphs": [
+      "I'm currently pursuing an MSc in Business Analytics at the University of Exeter, building on a First Class Honours degree in International Relations from the Academy of Journalism and Communication in Hanoi — where I led a 10-member research team, designed survey instruments, and won the Faculty Excellence Research Award.",
+      "My analytical work spans the full pipeline: from hypothesis testing and statistical modelling to interactive BI dashboards and ML pipelines. I've applied Python, SQL, Power BI, and Tableau across projects in churn prediction, marketing analytics, systems design, and LLM-based text analysis.",
+      "Outside data, I've led an 80-member performing arts club, managed a £800 production budget, and directed a theatre show for 700 attendees. I bring the same structured thinking and clear communication to everything I work on."
+    ],
+    "highlights": [
+      { "label": "MSc Business Analytics", "value": "University of Exeter" },
+      { "label": "BSc · First Class Honours", "value": "GPA 3.82 / 4.0" },
+      { "label": "BSc · Faculty Excellence", "value": "Research Award" }
+    ]
+  },
+
+  "skills": {
+    "_comment": "Each category is shown as a group. 'level' is 1–5 (used for progress bars, optional).",
+    "categories": [
+      {
+        "name": "Languages & Querying",
+        "icon": "Code",
+        "skills": [
+          { "name": "Python", "level": 5 },
+          { "name": "SQL", "level": 5 },
+          { "name": "NoSQL", "level": 3 }
+        ]
+      },
+      {
+        "name": "Visualisation & BI",
+        "icon": "BarChart3",
+        "skills": [
+          { "name": "Power BI", "level": 4 },
+          { "name": "Tableau", "level": 4 },
+          { "name": "Excel", "level": 5 }
+        ]
+      },
+      {
+        "name": "Analytics & ML",
+        "icon": "Brain",
+        "skills": [
+          { "name": "Machine Learning", "level": 4 },
+          { "name": "Data Modelling", "level": 4 },
+          { "name": "Hypothesis Testing", "level": 4 },
+          { "name": "Statistical Reasoning", "level": 4 },
+          { "name": "Prompt Engineering", "level": 4 }
+        ]
+      },
+      {
+        "name": "Databases & Infra",
+        "icon": "Database",
+        "skills": [
+          { "name": "Redis", "level": 3 },
+          { "name": "PostgreSQL", "level": 4 }
+        ]
+      },
+      {
+        "name": "Consulting & Soft Skills",
+        "icon": "Users",
+        "skills": [
+          { "name": "Structured Communication", "level": 5 },
+          { "name": "Insight Development", "level": 5 },
+          { "name": "Stakeholder Coordination", "level": 4 },
+          { "name": "Project Leadership", "level": 4 }
+        ]
+      }
+    ]
+  },
+
+  "projects": {
+    "_comment": "Projects appear in the order listed. Add new projects at the top of the array.",
+    "_comment2": "tags[] are used for filtering. githubUrl and liveUrl are optional.",
+    "items": [
+      {
+        "id": "llm-review-reliability",
+        "title": "LLM-Based Review Reliability System",
+        "year": 2026,
+        "summary": "Detected sentiment–rating inconsistencies across 500k+ Amazon reviews using large language models and prompt engineering.",
+        "problem": "E-commerce platforms suffer from misleading reviews where the written sentiment contradicts the star rating. This erodes buyer trust and skews recommendation algorithms.",
+        "methodology": "Built an LLM pipeline using the OpenAI API and prompt engineering to classify sentiment-rating alignment. Evaluated against baseline methods to benchmark improvement in inconsistency detection accuracy.",
+        "impact": "Generated actionable insights on reducing misleading feedback exposure; improved detection accuracy over baseline methods.",
+        "tags": ["Python", "LLM", "Prompt Engineering", "NLP", "E-commerce"],
+        "featured": true,
+        "githubUrl": "https://github.com/vietkhanh0106/llm-review-reliability-system",
+        "liveUrl": null
+      },
+      {
+        "id": "social-media-engagement",
+        "title": "Social Media Engagement & Conversion Analysis",
+        "year": 2026,
+        "summary": "Built interactive dashboards to evaluate engagement-to-conversion performance across 150k+ marketing records.",
+        "problem": "Marketing teams were allocating budget based on engagement metrics that did not reliably predict conversion — leading to inefficient spend.",
+        "methodology": "Used Python for data wrangling and statistical analysis. Built Tableau dashboards to surface campaign-level KPIs and segment performance drivers.",
+        "impact": "Identified key performance drivers across campaigns; highlighted metric inefficiencies that enabled reallocation of marketing resources.",
+        "tags": ["Python", "Tableau", "Marketing Analytics", "Dashboard"],
+        "featured": true,
+        "githubUrl": "https://github.com/vietkhanh0106/social-media-engagement-analysis",
+        "liveUrl": null
+      },
+      {
+        "id": "polyglot-ticket-booking",
+        "title": "Polyglot Ticket Booking System",
+        "year": 2026,
+        "summary": "Designed a scalable ticket booking system with polyglot persistence using SQL and Redis, with concurrency control to prevent double-booking.",
+        "problem": "High-demand ticket systems face race conditions where simultaneous requests can book the same seat twice.",
+        "methodology": "Designed a polyglot architecture pairing SQL Server with Redis for fast session and lock management. Implemented Redis distributed locks for concurrency control under high demand.",
+        "impact": "System successfully prevents double booking under simulated high-demand load; architecture scales horizontally.",
+        "tags": ["SQL", "Redis", "Systems Design", "Concurrency", "NoSQL"],
+        "featured": false,
+        "githubUrl": "https://github.com/vietkhanh0106/ticket-booking-polyglot-system",
+        "liveUrl": null
+      },
+      {
+        "id": "tfl-cycle-hire-analysis",
+        "title": "TfL Cycle Hire Journey Analysis",
+        "year": 2026,
+        "summary": "Analysed Transport for London cycle hire journey data to derive operational insights supporting sustainable mobility planning for Exeter City Council.",
+        "problem": "City councils need data-driven evidence to justify investment in sustainable transport infrastructure and optimise cycle hire operations.",
+        "methodology": "Applied business analytics techniques to TfL journey datasets; identified usage patterns, peak demand periods, and station-level performance metrics.",
+        "impact": "Delivered operational insights and recommendations to support evidence-based sustainable mobility planning.",
+        "tags": ["Python", "Business Analytics", "Transport", "Data Visualisation"],
+        "featured": false,
+        "githubUrl": "https://github.com/vietkhanh0106/TfL-cycle-hire-journey-analysis",
+        "liveUrl": null
+      },
+      {
+        "id": "bank-churn-analysis",
+        "title": "Bank Customer Churn Analysis",
+        "year": 2025,
+        "summary": "End-to-end churn prediction pipeline on 10,000+ bank customers using ML models, achieving ROC-AUC 0.85 with ~73% recall.",
+        "problem": "Banks lose significant revenue to preventable churn. Identifying high-risk customers before they leave enables targeted retention campaigns.",
+        "methodology": "Built and compared Logistic Regression, K-Nearest Neighbours, and XGBoost classifiers on a 10,000+ customer dataset. Optimised recall to prioritise catching at-risk customers.",
+        "impact": "Achieved ROC-AUC 0.85 with ~73% recall. Translated model outputs into actionable retention strategies communicated via Power BI dashboards.",
+        "tags": ["Python", "Machine Learning", "Power BI", "XGBoost", "Banking"],
+        "featured": true,
+        "githubUrl": "https://github.com/vietkhanh0106/bank-churn-analysis",
+        "liveUrl": null
+      }
+    ]
+  },
+
+  "experience": {
+    "_comment": "Work experience — most recent first",
+    "items": [
+      {
+        "role": "International Department Intern",
+        "company": "Hanoi Radio & Television Broadcasting",
+        "location": "Hanoi, Vietnam",
+        "period": "Jan 2025 – Jun 2025",
+        "bullets": [
+          "Analysed 250+ weekly news items using Excel to identify content gaps, improving editorial balance by 18%.",
+          "Redesigned source-tracking workflow for 300+ sources, reducing retrieval time by 30%."
+        ]
+      }
+    ]
+  },
+
+  "education": {
+    "_comment": "Education — most recent first",
+    "items": [
+      {
+        "degree": "MSc Business Analytics",
+        "institution": "University of Exeter",
+        "location": "Exeter, UK",
+        "period": "Sept 2025 – Sept 2026",
+        "highlights": [
+          "Global Excellence Scholarship recipient",
+          "Modules: Programming for Business Analytics, Statistics & Mathematics, Analytics & Visualisation, Operations Analytics, Marketing Analytics"
+        ]
+      },
+      {
+        "degree": "BSc International Relations",
+        "institution": "Academy of Journalism and Communication",
+        "location": "Hanoi, Vietnam",
+        "period": "2021 – 2025",
+        "highlights": [
+          "First Class Honours — GPA 3.82 / 4.0",
+          "Led 10-member research team as Principal Investigator; designed survey instruments and analysed datasets using Python",
+          "Faculty Excellence Research Award"
+        ]
+      },
+      {
+        "degree": "High School Diploma, Literature",
+        "institution": "Hanoi-Amsterdam High School for the Gifted",
+        "location": "Hanoi, Vietnam",
+        "period": "2018 – 2021",
+        "highlights": []
+      }
+    ]
+  },
+
+  "certifications": {
+    "_comment": "Certifications and awards — most recent first",
+    "items": [
+      {
+        "name": "Python Data Associate",
+        "issuer": "DataCamp",
+        "date": "Nov 2025",
+        "credentialUrl": null
+      },
+      {
+        "name": "Global Excellence Scholarship",
+        "issuer": "University of Exeter",
+        "date": "Jun 2025",
+        "credentialUrl": null
+      },
+      {
+        "name": "Data Analyst Associate",
+        "issuer": "DataCamp",
+        "date": "Dec 2024",
+        "description": "SQL, analytics workflows",
+        "credentialUrl": null
+      }
+    ]
+  },
+
+  "volunteering": {
+    "_comment": "Volunteering and leadership roles",
+    "items": [
+      {
+        "role": "President",
+        "organisation": "Life's So Drama Club",
+        "location": "Hanoi, Vietnam",
+        "period": "2019 – 2021",
+        "bullets": [
+          "Coordinated an 80-member team, establishing structured workflows and performance schedules.",
+          "Managed £800 production budget; directed a theatre show with 700 attendees and £1,600 revenue."
+        ]
+      }
+    ]
+  },
+
+  "contact": {
+    "_comment": "Contact section configuration",
+    "heading": "Let's Connect",
+    "subheading": "Open to graduate roles, internships, and freelance analytics projects. Based in Exeter, UK — available remotely worldwide.",
+    "formEnabled": true,
+    "formProvider": "netlify"
+  },
+
+  "seo": {
+    "_comment": "Used in <head> meta tags — affects Google + LinkedIn/Twitter previews",
+    "title": "Viet Khanh Ho (Kyle) — Data Analyst",
+    "description": "Portfolio of Khanh Ho, MSc Business Analytics student at the University of Exeter. Python, SQL, Power BI, Tableau, Machine Learning.",
+    "keywords": ["data analyst", "business analytics", "Python", "SQL", "Tableau", "Power BI", "machine learning", "University of Exeter"],
+    "ogImage": "/og-image.png"
+  }
+}
