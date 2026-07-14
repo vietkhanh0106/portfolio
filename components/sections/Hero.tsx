@@ -1,117 +1,92 @@
 "use client";
 
-import { Github, Linkedin, Mail, ArrowDown, Download } from "lucide-react";
 import { motion } from "framer-motion";
+import { Play, Download, BadgeCheck, Linkedin } from "lucide-react";
 import profile from "@/data/profile.json";
 
 export function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Background grid */}
+    <section id="hero" className="relative">
+      {/* Layered gradient background */}
       <div
-        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.07]"
+        className="absolute inset-0"
         style={{
-          backgroundImage:
-            "linear-gradient(var(--accent) 1px, transparent 1px), linear-gradient(90deg, var(--accent) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
+          background: "linear-gradient(to bottom, #0d3320 0%, #0a2219 30%, #121212 80%)",
+        }}
+      />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(30,215,96,0.12) 0%, transparent 70%)",
         }}
       />
 
-      {/* Glow blob */}
-      <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full blur-[120px] opacity-10"
-        style={{ background: "var(--accent)" }}
-      />
-
-      <div className="container-max section-padding relative z-10 text-center">
+      <div className="relative z-10 px-6 lg:px-10 pt-20 pb-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
         >
-          {/* Availability badge */}
-          {profile.personal.availableForWork && (
-            <div className="inline-flex items-center gap-2 tag-accent mb-6 text-sm px-4 py-2 rounded-full">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-              Open to opportunities
-            </div>
-          )}
+          {/* Verified badge */}
+          <div className="flex items-center gap-2 mb-4">
+            <BadgeCheck size={20} style={{ color: "var(--accent)" }} />
+            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--accent)" }}>
+              Verified Analyst Enthusiast
+            </span>
+          </div>
 
-          <p className="text-lg font-medium mb-3" style={{ color: "var(--text-muted)" }}>
-            {profile.hero.greeting}
-          </p>
-
-          <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight mb-4 leading-tight">
-            <span style={{ color: "var(--text)" }}>{profile.personal.name}</span>
+          {/* Name */}
+          <h1
+            className="font-black leading-none mb-4"
+            style={{ fontSize: "clamp(42px, 8vw, 96px)", color: "#ffffff", letterSpacing: "-1px" }}
+          >
+            {profile.personal.name}
           </h1>
 
-          <h2 className="text-2xl sm:text-3xl font-semibold gradient-text mb-6">
+          {/* Role */}
+          <p className="text-base sm:text-lg font-semibold mb-8" style={{ color: "#b3b3b3" }}>
             {profile.personal.title}
-          </h2>
-
-          <p
-            className="text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10"
-            style={{ color: "var(--text-muted)" }}
-          >
-            {profile.personal.tagline}
           </p>
 
-          {/* CTA buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
-            <a href={profile.hero.ctaPrimary.href} className="btn-primary text-base">
-              {profile.hero.ctaPrimary.label}
-              <ArrowDown size={18} />
-            </a>
+          {/* CTA row — play, download CV, follow, ··· */}
+          <div className="flex items-center gap-4 flex-wrap">
+            {/* Big green play button */}
             <a
-              href={profile.hero.ctaSecondary.href}
-              download
-              className="btn-outline text-base"
+              href={profile.hero.ctaPrimary.href}
+              className="w-11 h-11 rounded-full flex items-center justify-center transition-transform hover:scale-105 shadow-xl shrink-0"
+              style={{ background: "var(--accent)" }}
+              aria-label="View Projects"
             >
-              <Download size={18} />
-              {profile.hero.ctaSecondary.label}
+              <Play size={20} fill="#000" color="#000" className="ml-0.5" />
+            </a>
+
+            {/* Download CV */}
+            <a href={profile.hero.ctaSecondary.href} download className="btn-outline !py-0 h-11">
+              <Download size={14} />
+              Download CV
+            </a>
+
+            {/* Follow — links straight to LinkedIn */}
+            <a
+              href={profile.personal.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold transition-all duration-150 px-5 h-11 rounded-full text-sm flex items-center gap-2"
+              style={{ background: "transparent", color: "#ffffff", border: "1px solid #7c7c7c" }}
+            >
+              <Linkedin size={14} />
+              Follow
             </a>
           </div>
-
-          {/* Social links */}
-          <div className="flex items-center justify-center gap-5">
-            {[
-              { href: profile.personal.github, icon: Github, label: "GitHub" },
-              { href: profile.personal.linkedin, icon: Linkedin, label: "LinkedIn" },
-              { href: `mailto:${profile.personal.email}`, icon: Mail, label: "Email" },
-            ].map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="p-3 rounded-xl border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all duration-200"
-                style={{ color: "var(--text-muted)" }}
-              >
-                <Icon size={20} />
-              </a>
-            ))}
-          </div>
-
-          {/* Location */}
-          <p className="mt-6 text-sm" style={{ color: "var(--text-muted)" }}>
-            📍 {profile.personal.location}
-            {profile.personal.openToRemote && " · Available remotely"}
-          </p>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-      >
-        <ArrowDown size={20} style={{ color: "var(--text-muted)" }} />
-      </motion.div>
+      {/* Bottom fade */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-16 pointer-events-none"
+        style={{ background: "linear-gradient(to bottom, transparent, #121212)" }}
+      />
     </section>
   );
 }

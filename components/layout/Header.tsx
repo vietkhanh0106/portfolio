@@ -1,21 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Moon, Sun, Menu, X } from "lucide-react";
-import { useTheme } from "@/components/providers/ThemeProvider";
+import { Menu, X } from "lucide-react";
 import profile from "@/data/profile.json";
+import { SECTION_ORDER } from "./sections";
 
-const NAV_ITEMS = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
-];
+const NAV_ITEMS = SECTION_ORDER
+  .filter((s) => s.id !== "certifications")
+  .map((s) => ({ label: s.label, href: `#${s.id}` }));
 
 export function Header() {
-  const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -24,7 +18,6 @@ export function Header() {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Highlight active nav section
       const sections = NAV_ITEMS.map((n) => n.href.replace("#", ""));
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
@@ -42,7 +35,7 @@ export function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[var(--bg)]/90 backdrop-blur-md shadow-sm border-b border-[var(--border)]"
+          ? "bg-[#121212]/95 backdrop-blur-md border-b border-[#282828]"
           : "bg-transparent"
       }`}
     >
@@ -50,19 +43,18 @@ export function Header() {
         {/* Logo */}
         <a
           href="#"
-          className="font-bold text-lg tracking-tight"
-          style={{ color: "var(--text)" }}
+          className="font-bold text-lg tracking-tight gradient-text"
         >
-          <span className="gradient-text">Kyle</span>
+          Kyle
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`nav-link ${
+              className={`nav-link px-4 py-2 rounded-full hover:bg-white/10 ${
                 activeSection === item.href.replace("#", "") ? "active" : ""
               }`}
             >
@@ -76,23 +68,15 @@ export function Header() {
           <a
             href={profile.personal.resumeUrl}
             download
-            className="hidden md:inline-flex btn-outline text-sm !py-2 !px-4"
+            className="hidden md:inline-flex btn-outline text-sm !py-2 !px-5"
           >
             CV
           </a>
-          <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="p-2 rounded-lg transition-colors hover:bg-[var(--border)]"
-            style={{ color: "var(--text-muted)" }}
-          >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
           {/* Mobile hamburger */}
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="md:hidden p-2 rounded-lg transition-colors hover:bg-[var(--border)]"
-            style={{ color: "var(--text-muted)" }}
+            className="md:hidden p-2 rounded-full transition-colors hover:bg-white/10"
+            style={{ color: "#b3b3b3" }}
             aria-label="Open menu"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -102,12 +86,12 @@ export function Header() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-[var(--border)] bg-[var(--bg)] px-4 py-4 flex flex-col gap-4">
+        <div className="md:hidden border-t border-[#282828] bg-[#121212] px-4 py-4 flex flex-col gap-2">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="nav-link text-base"
+              className="nav-link text-base px-4 py-2 rounded-full hover:bg-white/10 w-fit"
               onClick={() => setMenuOpen(false)}
             >
               {item.label}
@@ -116,7 +100,7 @@ export function Header() {
           <a
             href={profile.personal.resumeUrl}
             download
-            className="btn-outline text-sm w-fit"
+            className="btn-outline text-sm w-fit mt-2"
           >
             Download CV
           </a>

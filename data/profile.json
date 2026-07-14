@@ -8,7 +8,7 @@
     "_comment": "[REQUIRED] Shown in Hero, Header, Footer, Contact, and <meta> tags",
     "name": "Viet Khanh Ho (Kyle)",
     "title": "Data Analyst",
-    "tagline": "MSc Business Analytics @ University of Exeter | Python · SQL · Power BI · Tableau",
+    "tagline": "MSc Business Analytics @ Exeter | Python · SQL · Power BI · Tableau",
     "bio": "I'm a data analyst and MSc Business Analytics student at the University of Exeter, combining a background in international research with hands-on analytics across machine learning, BI dashboards, and database engineering. I enjoy turning messy data into clear decisions — and communicating those decisions to people who need them.",
     "location": "Exeter, UK",
     "email": "kyleho.work@gmail.com",
@@ -30,14 +30,11 @@
   "about": {
     "_comment": "About Me section — paragraphs are rendered separately",
     "paragraphs": [
-      "I'm currently pursuing an MSc in Business Analytics at the University of Exeter, building on a First Class Honours degree in International Relations from the Academy of Journalism and Communication in Hanoi — where I led a 10-member research team, designed survey instruments, and won the Faculty Excellence Research Award.",
-      "My analytical work spans the full pipeline: from hypothesis testing and statistical modelling to interactive BI dashboards and ML pipelines. I've applied Python, SQL, Power BI, and Tableau across projects in churn prediction, marketing analytics, systems design, and LLM-based text analysis.",
-      "Outside data, I've led an 80-member performing arts club, managed a £800 production budget, and directed a theatre show for 700 attendees. I bring the same structured thinking and clear communication to everything I work on."
+      "Currently pursuing my MSc in Business Analytics at the University of Exeter, I build on a BSc in International Relations that shaped my communication, structured thinking, and storytelling. Alongside this, I've developed strong technical skills in SQL, Python, and Power BI through projects and recognised DataCamp certifications.",
+      "My learning journey has helped me blend analytical thinking with clear business storytelling, and I'm always eager to learn more, connect, and grow alongside professionals in analytics and business transformation. Let's connect!"
     ],
     "highlights": [
-      { "label": "MSc Business Analytics", "value": "University of Exeter" },
-      { "label": "BSc · First Class Honours", "value": "GPA 3.82 / 4.0" },
-      { "label": "BSc · Faculty Excellence", "value": "Research Award" }
+      { "label": "MSc Business Analytics", "value": "University of Exeter" }
     ]
   },
 
@@ -50,6 +47,7 @@
         "skills": [
           { "name": "Python", "level": 5 },
           { "name": "SQL", "level": 5 },
+          { "name": "PostgreSQL", "level": 4 },
           { "name": "NoSQL", "level": 3 }
         ]
       },
@@ -58,6 +56,7 @@
         "icon": "BarChart3",
         "skills": [
           { "name": "Power BI", "level": 4 },
+          { "name": "DAX", "level": 4 },
           { "name": "Tableau", "level": 4 },
           { "name": "Excel", "level": 5 }
         ]
@@ -71,14 +70,6 @@
           { "name": "Hypothesis Testing", "level": 4 },
           { "name": "Statistical Reasoning", "level": 4 },
           { "name": "Prompt Engineering", "level": 4 }
-        ]
-      },
-      {
-        "name": "Databases & Infra",
-        "icon": "Database",
-        "skills": [
-          { "name": "Redis", "level": 3 },
-          { "name": "PostgreSQL", "level": 4 }
         ]
       },
       {
@@ -98,6 +89,27 @@
     "_comment": "Projects appear in the order listed. Add new projects at the top of the array.",
     "_comment2": "tags[] are used for filtering. githubUrl and liveUrl are optional.",
     "items": [
+      {
+        "id": "fmcg-sales-performance-dashboard",
+        "title": "FMCG Sales Performance Dashboard",
+        "year": 2026,
+        "summary": "Built a SQL-to-Power BI analytics pipeline processing 6.8M+ transaction records for a simulated FMCG retailer, delivering a 4-page dashboard for leadership, merchandising, marketing, and HR.",
+        "problem": "Four different departments — leadership, merchandising, marketing, and HR — needed different insights from the same massive transaction dataset, and raw data couldn't answer these varied questions without proper cleaning, aggregation, and visualisation infrastructure.",
+        "methodology": "Cleaned and validated 6.76M transactions in PostgreSQL, built 8 SQL views using window functions (RANK, NTILE, PERCENT_RANK, LAG), then modelled a Power BI import model with DAX bridge tables and trend measures, cross-checking figures against independent CSV recomputations.",
+        "impact": "Delivered a 4-page dashboard covering $3.99B in revenue across 452 products and 98,759 customers, surfacing pricing-driven revenue concentration and a 39.8% lower-value customer segment requiring retention focus.",
+        "tags": ["SQL", "PostgreSQL", "Power BI", "DAX", "Python"],
+        "featured": true,
+        "githubUrl": "https://github.com/vietkhanh0106/fmcg-sales-performance-dashboard",
+        "liveUrl": null,
+        "images": [
+          "https://raw.githubusercontent.com/vietkhanh0106/fmcg-sales-performance-dashboard/main/screenshots/01_overview.png",
+          "https://raw.githubusercontent.com/vietkhanh0106/fmcg-sales-performance-dashboard/main/screenshots/02_product_performance.png",
+          "https://raw.githubusercontent.com/vietkhanh0106/fmcg-sales-performance-dashboard/main/screenshots/03_customer_segmentation.png",
+          "https://raw.githubusercontent.com/vietkhanh0106/fmcg-sales-performance-dashboard/main/screenshots/04_sales_team_performance.png",
+          "https://raw.githubusercontent.com/vietkhanh0106/fmcg-sales-performance-dashboard/main/screenshots/05_overview_filtered.png",
+          "https://raw.githubusercontent.com/vietkhanh0106/fmcg-sales-performance-dashboard/main/screenshots/06_product_performance_filtered.png"
+        ]
+      },
       {
         "id": "llm-review-reliability",
         "title": "LLM-Based Review Reliability System",
@@ -122,7 +134,12 @@
         "tags": ["Python", "Tableau", "Marketing Analytics", "Dashboard"],
         "featured": true,
         "githubUrl": "https://github.com/vietkhanh0106/social-media-engagement-analysis",
-        "liveUrl": null
+        "liveUrl": null,
+        "images": [
+          "https://raw.githubusercontent.com/vietkhanh0106/social-media-engagement-analysis/main/image.png",
+          "https://raw.githubusercontent.com/vietkhanh0106/social-media-engagement-analysis/main/image-1.png"
+        ],
+        "dashboardEmbedUrl": "https://public.tableau.com/views/DatasetA_17742303286290/DashboardA?:language=en-US&:showVizHome=no&:embed=true"
       },
       {
         "id": "polyglot-ticket-booking",
@@ -220,10 +237,25 @@
     "_comment": "Certifications and awards — most recent first",
     "items": [
       {
+        "name": "Advanced SQL – Window Functions",
+        "issuer": "LinkedIn",
+        "date": "May 2026",
+        "skills": ["SQL"],
+        "credentialUrl": "https://www.linkedin.com/learning/certificates/7a8166521c1387787a39db356280a562b5c80b7f9142d997bb512d649c249bcd"
+      },
+      {
+        "name": "Excel: Learning VBA",
+        "issuer": "LinkedIn",
+        "date": "May 2026",
+        "skills": ["VBA Excel", "Microsoft Excel"],
+        "credentialUrl": "https://www.linkedin.com/learning/certificates/45ee31f70959a7eca8333a12f7746a493464dfdde45dbe8b831217623b98e916"
+      },
+      {
         "name": "Python Data Associate",
         "issuer": "DataCamp",
         "date": "Nov 2025",
-        "credentialUrl": null
+        "skills": ["Python", "Data Management"],
+        "credentialUrl": "https://www.datacamp.com/certificate/PDA0017056948487"
       },
       {
         "name": "Global Excellence Scholarship",
@@ -235,8 +267,15 @@
         "name": "Data Analyst Associate",
         "issuer": "DataCamp",
         "date": "Dec 2024",
-        "description": "SQL, analytics workflows",
-        "credentialUrl": null
+        "skills": ["SQL", "Data Analytics"],
+        "credentialUrl": "https://www.datacamp.com/certificate/DAA0013308857612"
+      },
+      {
+        "name": "Google Data Analytics Specialization",
+        "issuer": "Google",
+        "date": "Nov 2024",
+        "skills": ["SQL", "Microsoft Excel"],
+        "credentialUrl": "https://www.coursera.org/account/accomplishments/specialization/EDGYWN7KEQM2"
       }
     ]
   },

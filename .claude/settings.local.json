@@ -8,7 +8,20 @@
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" https://github.com/vietkhanh0106)",
       "Bash(curl -s \"https://api.github.com/users/vietkhanh0106/repos?sort=updated&per_page=30\")",
       "Bash(python3 -c ':*)",
-      "Bash(node -e ':*)"
+      "Bash(node -e ':*)",
+      "Bash(ls \"c:/personal_portfolio/\"*.pdf)",
+      "Read(//c/Users/admin/Downloads/**)",
+      "Read(//c/Users/admin/**)",
+      "Bash(npx getdesign@latest add spotify)",
+      "Bash(netlify deploy *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:spotify.design)",
+      "WebFetch(domain:codepen.io)",
+      "WebFetch(domain:www.exeter.ac.uk)",
+      "Bash(cp \"c:/personal_portfolio/logo school/Academy of Journalism and Communicatiom.jpg\" \"c:/personal_portfolio/public/logo-ajc.jpg\")",
+      "Bash(cp \"c:/personal_portfolio/logo school/Hanoi_Amsterdam_High_School_for_the_Gifted_Logo2.jpg\" \"c:/personal_portfolio/public/logo-hanoi-amsterdam.jpg\")",
+      "Bash(npm run *)"
     ]
   }
 }

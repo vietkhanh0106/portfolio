@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Mail, Linkedin, Github, Send, MapPin } from "lucide-react";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import profile from "@/data/profile.json";
 
 export function Contact() {
@@ -14,7 +13,6 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    // Netlify Forms: submit via fetch so we can show a success state
     const data = new FormData(form);
     await fetch("/", {
       method: "POST",
@@ -23,99 +21,90 @@ export function Contact() {
     setSubmitted(true);
   };
 
-  return (
-    <section id="contact" className="section-padding">
-      <div className="container-max">
-        <SectionTitle
-          title={profile.contact.heading}
-          subtitle={profile.contact.subheading}
-        />
+  const inputClass =
+    "w-full px-4 py-3 text-sm rounded-lg border bg-[#1f1f1f] focus:outline-none transition-colors";
+  const inputStyle = {
+    borderColor: "#282828",
+    color: "#ffffff",
+  };
 
-        <div ref={ref} className="mt-12 grid grid-cols-1 lg:grid-cols-5 gap-10">
+  return (
+    <section id="contact" className="section-padding" style={{ background: "var(--bg-card)" }}>
+      <div className="container-max">
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--accent)" }}>
+            Booking
+          </p>
+          <h2 className="section-title">{profile.contact.heading}</h2>
+          <p className="section-subtitle">{profile.contact.subheading}</p>
+        </div>
+
+        <div ref={ref} className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Left: contact info */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -16 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-2 space-y-5"
+            transition={{ duration: 0.4 }}
+            className="lg:col-span-2 space-y-3"
           >
             {[
-              {
-                icon: Mail,
-                label: "Email",
-                value: profile.personal.email,
-                href: `mailto:${profile.personal.email}`,
-              },
-              {
-                icon: Linkedin,
-                label: "LinkedIn",
-                value: "linkedin.com/in/viet-khanh-ho-kyle",
-                href: profile.personal.linkedin,
-              },
-              {
-                icon: Github,
-                label: "GitHub",
-                value: "github.com/vietkhanh0106",
-                href: profile.personal.github,
-              },
-              {
-                icon: MapPin,
-                label: "Location",
-                value: profile.personal.location,
-                href: null,
-              },
+              { icon: Mail, label: "Email", value: profile.personal.email, href: `mailto:${profile.personal.email}` },
+              { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/viet-khanh-ho-kyle", href: profile.personal.linkedin },
+              { icon: Github, label: "GitHub", value: "github.com/vietkhanh0106", href: profile.personal.github },
+              { icon: MapPin, label: "Location", value: profile.personal.location, href: null },
             ].map(({ icon: Icon, label, value, href }) => (
-              <div key={label} className="card flex items-center gap-4">
+              <div
+                key={label}
+                className="flex items-center gap-4 rounded-lg p-4 transition-colors hover:bg-[#252525]"
+                style={{ background: "#1f1f1f" }}
+              >
                 <div
-                  className="p-2 rounded-lg shrink-0"
-                  style={{ background: "rgba(20,184,166,0.1)" }}
+                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                  style={{ background: "rgba(30,215,96,0.12)" }}
                 >
-                  <Icon size={18} style={{ color: "var(--accent)" }} />
+                  <Icon size={16} style={{ color: "var(--accent)" }} />
                 </div>
-                <div>
-                  <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                    {label}
-                  </p>
+                <div className="min-w-0">
+                  <p className="text-xs uppercase tracking-wide" style={{ color: "#6a6a6a" }}>{label}</p>
                   {href ? (
                     <a
                       href={href}
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel="noopener noreferrer"
-                      className="text-sm font-medium hover:text-[var(--accent)] transition-colors"
-                      style={{ color: "var(--text)" }}
+                      className="text-sm font-semibold truncate block transition-colors hover:text-[var(--accent)]"
+                      style={{ color: "#ffffff" }}
                     >
                       {value}
                     </a>
                   ) : (
-                    <p className="text-sm font-medium" style={{ color: "var(--text)" }}>
-                      {value}
-                    </p>
+                    <p className="text-sm font-semibold truncate" style={{ color: "#ffffff" }}>{value}</p>
                   )}
                 </div>
               </div>
             ))}
           </motion.div>
 
-          {/* Right: contact form */}
+          {/* Right: form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 16 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="lg:col-span-3"
           >
             {submitted ? (
-              <div className="card h-full flex flex-col items-center justify-center text-center gap-4 min-h-[280px]">
+              <div
+                className="rounded-lg p-8 flex flex-col items-center justify-center text-center gap-4 min-h-[280px]"
+                style={{ background: "#1f1f1f" }}
+              >
                 <div
-                  className="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
-                  style={{ background: "rgba(20,184,166,0.15)" }}
+                  className="w-14 h-14 rounded-full flex items-center justify-center text-2xl font-black"
+                  style={{ background: "var(--accent-dim)", color: "var(--accent)" }}
                 >
                   ✓
                 </div>
-                <h3 className="font-bold text-lg" style={{ color: "var(--text)" }}>
-                  Message sent!
-                </h3>
-                <p className="text-sm" style={{ color: "var(--text-muted)" }}>
-                  Thanks for reaching out. I'll get back to you soon.
+                <h3 className="font-bold text-lg text-white">Message sent!</h3>
+                <p className="text-sm" style={{ color: "#b3b3b3" }}>
+                  Thanks for reaching out. I&apos;ll get back to you soon.
                 </p>
               </div>
             ) : (
@@ -124,12 +113,12 @@ export function Contact() {
                 method="POST"
                 data-netlify="true"
                 onSubmit={handleSubmit}
-                className="card space-y-5"
+                className="rounded-lg p-6 space-y-4"
+                style={{ background: "#1f1f1f" }}
               >
-                {/* Netlify hidden field */}
                 <input type="hidden" name="form-name" value="contact" />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
                     { name: "name", label: "Name", type: "text", placeholder: "Your name" },
                     { name: "email", label: "Email", type: "email", placeholder: "your@email.com" },
@@ -137,8 +126,8 @@ export function Contact() {
                     <div key={field.name}>
                       <label
                         htmlFor={field.name}
-                        className="block text-xs font-medium mb-1.5"
-                        style={{ color: "var(--text-muted)" }}
+                        className="block text-xs font-semibold uppercase tracking-wide mb-1.5"
+                        style={{ color: "#6a6a6a" }}
                       >
                         {field.label}
                       </label>
@@ -148,53 +137,45 @@ export function Contact() {
                         type={field.type}
                         required
                         placeholder={field.placeholder}
-                        className="w-full px-3 py-2.5 text-sm rounded-lg border border-[var(--border)] bg-[var(--bg)] focus:outline-none focus:border-[var(--accent)] transition-colors"
-                        style={{ color: "var(--text)" }}
+                        className={inputClass}
+                        style={inputStyle}
+                        onFocus={(e) => (e.target.style.borderColor = "var(--accent)")}
+                        onBlur={(e) => (e.target.style.borderColor = "#282828")}
                       />
                     </div>
                   ))}
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="subject"
-                    className="block text-xs font-medium mb-1.5"
-                    style={{ color: "var(--text-muted)" }}
-                  >
+                  <label htmlFor="subject" className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "#6a6a6a" }}>
                     Subject
                   </label>
                   <input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    required
+                    id="subject" name="subject" type="text" required
                     placeholder="What's this about?"
-                    className="w-full px-3 py-2.5 text-sm rounded-lg border border-[var(--border)] bg-[var(--bg)] focus:outline-none focus:border-[var(--accent)] transition-colors"
-                    style={{ color: "var(--text)" }}
+                    className={inputClass}
+                    style={inputStyle}
+                    onFocus={(e) => (e.target.style.borderColor = "var(--accent)")}
+                    onBlur={(e) => (e.target.style.borderColor = "#282828")}
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-xs font-medium mb-1.5"
-                    style={{ color: "var(--text-muted)" }}
-                  >
+                  <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: "#6a6a6a" }}>
                     Message
                   </label>
                   <textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    placeholder="Tell me about the opportunity or project..."
-                    className="w-full px-3 py-2.5 text-sm rounded-lg border border-[var(--border)] bg-[var(--bg)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-none"
-                    style={{ color: "var(--text)" }}
+                    id="message" name="message" required rows={5}
+                    placeholder="Tell me about the opportunity..."
+                    className={inputClass + " resize-none"}
+                    style={inputStyle}
+                    onFocus={(e) => (e.target.style.borderColor = "var(--accent)")}
+                    onBlur={(e) => (e.target.style.borderColor = "#282828")}
                   />
                 </div>
 
                 <button type="submit" className="btn-primary w-full justify-center">
-                  <Send size={16} />
+                  <Send size={14} />
                   Send Message
                 </button>
               </form>

@@ -3,89 +3,54 @@
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Code, BarChart3, Brain, Database, Users } from "lucide-react";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import profile from "@/data/profile.json";
 
 const ICON_MAP: Record<string, React.ElementType> = {
-  Code,
-  BarChart3,
-  Brain,
-  Database,
-  Users,
+  Code, BarChart3, Brain, Database, Users,
 };
 
 export function Skills() {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.05 });
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+  const totalSkills = profile.skills.categories.flatMap((c) => c.skills).length;
 
   return (
-    <section id="skills" className="section-padding">
+    <section id="skills" className="section-padding" style={{ background: "#121212" }}>
       <div className="container-max">
-        <SectionTitle
-          title="Skills"
-          subtitle="Tools and competencies across the full analytics stack."
-        />
+        <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--accent)" }}>
+          Playlist
+        </p>
+        <h2 className="section-title">Popular Tracks</h2>
+        <p className="section-subtitle">
+          {totalSkills} skills across {profile.skills.categories.length} categories
+        </p>
 
-        <div
-          ref={ref}
-          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {profile.skills.categories.map((cat, catIdx) => {
-            const Icon = ICON_MAP[cat.icon] ?? Code;
+        <div ref={ref} className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {profile.skills.categories.map((category, i) => {
+            const Icon = ICON_MAP[category.icon] ?? Code;
             return (
               <motion.div
-                key={cat.name}
-                initial={{ opacity: 0, y: 20 }}
+                key={category.name}
+                initial={{ opacity: 0, y: 16 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: catIdx * 0.08 }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
                 className="card"
               >
-                {/* Category header */}
-                <div className="flex items-center gap-3 mb-5">
+                <div className="flex items-center gap-3 mb-3">
                   <div
-                    className="p-2 rounded-lg"
-                    style={{ background: "rgba(20,184,166,0.1)" }}
+                    className="w-9 h-9 rounded flex items-center justify-center shrink-0"
+                    style={{ background: "#282828" }}
                   >
-                    <Icon size={18} style={{ color: "var(--accent)" }} />
+                    <Icon size={16} style={{ color: "var(--accent)" }} />
                   </div>
-                  <h3 className="font-semibold text-sm" style={{ color: "var(--text)" }}>
-                    {cat.name}
+                  <h3 className="text-sm font-bold" style={{ color: "var(--text)" }}>
+                    {category.name}
                   </h3>
                 </div>
-
-                {/* Skill list with bars */}
-                <div className="space-y-3">
-                  {cat.skills.map((skill, skillIdx) => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between items-center mb-1">
-                        <span className="text-sm" style={{ color: "var(--text-muted)" }}>
-                          {skill.name}
-                        </span>
-                        <span
-                          className="text-xs font-medium"
-                          style={{ color: "var(--accent)" }}
-                        >
-                          {["", "Beginner", "Basic", "Intermediate", "Advanced", "Expert"][
-                            skill.level
-                          ]}
-                        </span>
-                      </div>
-                      <div
-                        className="h-1.5 rounded-full overflow-hidden"
-                        style={{ background: "var(--border)" }}
-                      >
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={inView ? { width: `${(skill.level / 5) * 100}%` } : {}}
-                          transition={{
-                            duration: 0.8,
-                            delay: catIdx * 0.08 + skillIdx * 0.05,
-                            ease: "easeOut",
-                          }}
-                          className="h-full rounded-full"
-                          style={{ background: "var(--accent)" }}
-                        />
-                      </div>
-                    </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {category.skills.map((skill) => (
+                    <span key={skill.name} className="tag">
+                      {skill.name}
+                    </span>
                   ))}
                 </div>
               </motion.div>
